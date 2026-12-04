@@ -1,4 +1,4 @@
-const BASE=(import.meta.env.VITE_API_URL||"http://localhost:5000/api").replace(/\/$/,"");
+const BASE=(import.meta.env.VITE_API_URL||"http://localhost:5002/api").replace(/\/$/,"");
 export const token=()=>localStorage.getItem("sn_access");
 export const savedUser=()=>{try{return JSON.parse(localStorage.getItem("sn_user")||"null")}catch{return null}};
 export function save(data){if(data.accessToken)localStorage.setItem("sn_access",data.accessToken);if(data.refreshToken)localStorage.setItem("sn_refresh",data.refreshToken);if(data.user)localStorage.setItem("sn_user",JSON.stringify(data.user))}
